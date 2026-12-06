@@ -21,3 +21,5 @@ python tools\get_tutorial.py T01_search # copy one tutorial
 ## Submitting
 
 Work on a branch named after the tutorial (for example `t01`), push it, and open a pull request into `main` of your own repository with `siewkienmah` as reviewer. The pull request checklist tells you what to include.
+
+GitHub runs the checks automatically on your pull request and shows a green tick or red cross. Run them yourself first with `python tools\check_submission.py`.

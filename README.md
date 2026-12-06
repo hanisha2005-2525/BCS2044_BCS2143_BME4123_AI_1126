@@ -58,6 +58,12 @@ git push -u origin t01
 
 Then on GitHub open a **pull request** from `t01` into `main` of **your own repository**, fill in the checklist and request **`siewkienmah`** as reviewer. The pull request is your submission.
 
+GitHub then checks your submission automatically. It runs the tutorial's `check_*.py` files, checks that you ticked a box in the AI use declaration, and makes sure no `.venv`, `.env` or very large file is included. After a minute or two the pull request shows a green tick ✅ or a red cross ❌. On a red cross, click **Details** to see what failed, fix it, then commit and push again; the checks run again on their own. You can run the same checks on your computer first:
+
+```powershell
+python tools\check_submission.py
+```
+
 ## 5. Using GitHub Copilot (free)
 
 Sign in to GitHub in VS Code to use **Copilot Free**. It includes a monthly allowance of code completions and a smaller allowance of chat messages, so use chat for learning, not for every line.
@@ -80,7 +86,8 @@ Course rules:
 | `data/` | Datasets used by the notebooks and tutorials |
 | `src/environment_check.py` | Checks that Python 3.14 and the packages are installed in `.venv` |
 | `tools/get_tutorial.py` | Copies newly released tutorials from the lecturer template |
-| `.github/` | Copilot instructions and the pull request checklist |
+| `tools/check_submission.py` | Runs the same checks as the pull request, on your computer |
+| `.github/` | Copilot instructions, the pull request checklist and the automatic checks (`workflows/`) |
 | `.env.example` | Template for API keys. Copy to `.env`, which is never committed |
 
 Do not commit `.venv`, `.env`, passwords, tokens, API keys or large datasets.

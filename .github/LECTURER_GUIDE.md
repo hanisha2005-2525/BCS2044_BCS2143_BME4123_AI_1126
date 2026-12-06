@@ -21,9 +21,34 @@ git switch -c tnn
 
 `get_tutorial.py` copies only files the student does not have, so later corrections to `QUESTIONS.md` reach students only if they delete their copy first. Announce corrections on eQIU.
 
+## Automatic pull request checks
+
+`.github/workflows/check-submission.yml` runs in each student's repository whenever they open or update a pull request into `main`. It calls `tools/check_submission.py`, which, for every tutorial folder the pull request changes:
+
+- runs every `check_*.py` in that folder (so each checker must exit with code 1 when anything fails, as the current ones do)
+- checks that a box is ticked under **AI use declaration** in `ANSWERS.md`
+
+It also fails if the pull request adds `.venv`, `venv`, `__pycache__`, `.ipynb_checkpoints`, a `.env` file or any file larger than 5 MB. The results appear as a green tick or red cross on the pull request, with a table under **Checks › Summary**. The workflow does not run in this template repository, where the starter code is unfinished.
+
+Treat the result as feedback, not proof: students can edit the checkers or the workflow in their own repository. Look at the code during review as usual.
+
+Students who created their repository before the checks were added need to fetch them once. Post this on eQIU:
+
+```powershell
+git switch main
+git pull
+git fetch course
+git checkout course/main -- .github/workflows/check-submission.yml tools/check_submission.py tools/get_tutorial.py
+git commit -m "Add automatic submission checks"
+git push
+```
+
+After that, `get_tutorial.py` keeps these three files up to date by itself. If `git push` is refused with a message about the `workflow` scope, the student is using a personal access token without that scope: sign in again through VS Code or Git Credential Manager, or create a token that includes **workflow**.
+
 ## Marking
 
 - Each submission is a pull request in the student's private repository, with you requested as reviewer.
+- Check the automatic checks result first. A red cross means a checker failed, the AI declaration is not ticked, or a file that should not be committed was added.
 - Use **Files changed** to comment on lines, then **Review changes › Approve** or **Request changes**.
 - The commit history shows how the work developed.
 

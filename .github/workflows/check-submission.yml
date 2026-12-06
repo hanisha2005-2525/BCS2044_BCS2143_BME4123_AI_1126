@@ -1,0 +1,38 @@
+# Runs the tutorial checks on every pull request into main, so students see
+# a green tick or red cross before the lecturer reviews the submission.
+name: Submission checks
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: submission-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # The lecturer template holds unfinished starter code, so the checks only run in student copies.
+    if: github.repository != 'siewkienmah/BCS2044_BCS2143_BME4123_AI_1126'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install packages
+        run: python -m pip install -r requirements.txt
+
+      - name: Run tutorial checks
+        env:
+          BASE_REF: origin/${{ github.base_ref }}
+        run: python tools/check_submission.py

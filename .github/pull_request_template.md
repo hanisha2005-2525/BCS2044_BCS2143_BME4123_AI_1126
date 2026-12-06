@@ -15,7 +15,7 @@
 ## Checklist
 
 - [ ] This pull request goes from my tutorial branch into `main` of **my own** repository
-- [ ] All checks for this tutorial pass, or I explain above why not
+- [ ] All checks for this tutorial pass (`python tools\check_submission.py`), or I explain above why not
 - [ ] I filled in the **AI use declaration** in `ANSWERS.md`
 - [ ] No `.venv`, `.env`, passwords, API keys or large data files are included
 - [ ] I requested **siewkienmah** as reviewer
