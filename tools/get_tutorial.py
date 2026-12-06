@@ -8,6 +8,10 @@ Usage (run from the repository folder, with or without .venv active):
 The script adds a Git remote called "course" that points to the lecturer
 template, fetches it, and copies only the files you do not already have.
 Your own work is never overwritten.
+
+It also keeps the course's automatic pull request checks up to date
+(the files listed in COURSE_FILES). Those files belong to the course, so
+they are replaced if the lecturer has changed them.
 """
 
 import subprocess
@@ -17,6 +21,11 @@ from pathlib import Path
 COURSE_URL = "https://github.com/siewkienmah/BCS2044_BCS2143_BME4123_AI_1126.git"
 REMOTE = "course"
 BRANCH = "main"
+COURSE_FILES = [
+    ".github/workflows/check-submission.yml",
+    "tools/check_submission.py",
+    "tools/get_tutorial.py",
+]
 
 
 def git(*args: str, capture: bool = True) -> str:
@@ -39,6 +48,21 @@ def ensure_remote() -> None:
 def available() -> list[str]:
     out = git("ls-tree", "-d", "--name-only", f"{REMOTE}/{BRANCH}", "tutorials/")
     return sorted(Path(line).name for line in out.splitlines() if line.strip())
+
+
+def sync_course_files() -> None:
+    """Add or update the files that run the automatic pull request checks."""
+    for path in COURSE_FILES:
+        latest = subprocess.run(["git", "show", f"{REMOTE}/{BRANCH}:{path}"], capture_output=True)
+        if latest.returncode != 0:
+            continue  # not in the template yet
+        target = Path(path)
+        content = latest.stdout.replace(b"\r\n", b"\n")
+        if target.exists() and target.read_bytes().replace(b"\r\n", b"\n") == content:
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
+        print(f"  updated course file {path}  (commit it with your next commit)")
 
 
 def copy_tutorial(name: str) -> None:
@@ -67,6 +91,7 @@ def main() -> None:
     if not Path(".git").exists():
         sys.exit("Run this from the top folder of your repository (where README.md is).")
     ensure_remote()
+    sync_course_files()
     names = available()
     if len(sys.argv) < 2:
         print("Tutorials available:")
