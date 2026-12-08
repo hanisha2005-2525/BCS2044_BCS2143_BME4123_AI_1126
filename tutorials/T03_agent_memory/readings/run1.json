@@ -1,0 +1,11 @@
+{
+  "observed_at": "2026-12-09T08:00:00+08:00",
+  "bays": {
+    "B1": "taken",
+    "B2": "free",
+    "B3": "free",
+    "B4": "taken",
+    "B5": "free",
+    "B6": "taken"
+  }
+}
